@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0510">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Os 7 Chakras — Guia Sagrado</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0510;
+  --bg2: #120820;
+  --text: #f0e6ff;
+  --muted: rgba(240,230,255,0.55);
+  --gold: #c9a84c;
+  --accent: #9b59b6;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+canvas#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem 2rem;
+}
+
+.hero-glyph {
+  font-size: 4.5rem;
+  line-height: 1;
+  margin-bottom: 1.2rem;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 28px rgba(180,100,255,0.7));
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.hero h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  text-shadow: 0 0 50px rgba(201,168,76,0.45);
+  margin-bottom: 0.6rem;
+  line-height: 1.15;
+}
+
+.hero .sub {
+  font-size: clamp(1rem, 4vw, 1.2rem);
+  font-style: italic;
+  color: var(--muted);
+  max-width: 340px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.scroll-hint {
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:.35} 50%{opacity:1} }
+
+/* ── BOTTOM NAVBAR ── */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 200;
+  background: rgba(10,5,16,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 4px max(env(safe-area-inset-bottom), 8px);
+}
+
+.bnav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px 6px;
+  border-radius: 10px;
+  transition: all 0.2s;
+  flex: 1;
+}
+
+.bnav-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  transition: all 0.25s;
+  opacity: 0.45;
+}
+
+.bnav-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  transition: color 0.25s;
+  white-space: nowrap;
+}
+
+.bnav-btn.active .bnav-dot { opacity: 1; transform: scale(1.2); border-color: white; }
+.bnav-btn.active .bnav-label { color: var(--text); }
+
+/* ── CHAKRA CARD ── */
+.chakra-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 1.25rem 6rem;
+}
+
+/* mandala */
+.mandala-wrap {
+  width: min(240px, 65vw);
+  height: min(240px, 65vw);
+  margin: 0 auto 1.6rem;
+}
+
+.mandala-svg {
+  width: 100%;
+  height: 100%;
+  animation: spin 30s linear infinite;
+  filter: drop-shadow(0 0 30px var(--accent));
+}
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+/* number + name */
+.chakra-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.8;
+  text-align: center;
+  margin-bottom: 0.2rem;
+}
+
+.chakra-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 0 0 35px var(--accent);
+  text-align: center;
+  line-height: 1.1;
+  margin-bottom: 0.15rem;
+}
+
+.chakra-sanskrit {
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 0.9rem;
+}
+
+.divider {
+  width: 50px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.55;
+  margin: 0 auto 1rem;
+}
+
+.chakra-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(240,230,255,0.84);
+  text-align: center;
+  max-width: 420px;
+  margin: 0 auto 1.2rem;
+}
+
+/* stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 1.4rem;
+}
+
+.stat {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.stat strong {
+  display: block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+/* tabs */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 0.9rem;
+}
+
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.55rem 0.4rem;
+  color: var(--muted);
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.25s;
+  margin-bottom: -1px;
+}
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-btn:active { opacity: 0.7; }
+
+.tab-panel { display: none; animation: fadeIn 0.35s ease; width: 100%; max-width: 420px; margin: 0 auto; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+
+/* pills */
+.item-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 0.5rem;
+}
+
+.pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 20px;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.pill:active { background: rgba(255,255,255,0.13); border-color: var(--accent); color: var(--accent); }
+
+.pill-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* mudra / afirmação card */
+.info-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  margin-top: 0.5rem;
+}
+.info-card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.info-card-body {
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.info-card-body.quote {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+/* section tints */
+.s-muladhara  { --accent:#e74c3c; background: radial-gradient(ellipse at 50% 30%, rgba(231,76,60,0.07) 0%, transparent 70%); }
+.s-svadhisthana { --accent:#e67e22; background: radial-gradient(ellipse at 50% 30%, rgba(230,126,34,0.07) 0%, transparent 70%); }
+.s-manipura   { --accent:#f1c40f; background: radial-gradient(ellipse at 50% 30%, rgba(241,196,15,0.07) 0%, transparent 70%); }
+.s-anahata    { --accent:#2ecc71; background: radial-gradient(ellipse at 50% 30%, rgba(46,204,113,0.07) 0%, transparent 70%); }
+.s-vishuddha  { --accent:#3498db; background: radial-gradient(ellipse at 50% 30%, rgba(52,152,219,0.07) 0%, transparent 70%); }
+.s-ajna       { --accent:#9b59b6; background: radial-gradient(ellipse at 50% 30%, rgba(155,89,182,0.09) 0%, transparent 70%); }
+.s-sahasrara  { --accent:#d7bde2; background: radial-gradient(ellipse at 50% 30%, rgba(215,189,226,0.1) 0%, transparent 70%); }
+
+/* ── FOOTER ── */
+footer {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 3rem 1.5rem 7rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+footer .footer-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+/* scroll snap (optional smooth feel) */
+/* no snap — free scroll feels better on mobile for long content */
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glyph">☸</div>
+  <h1>Os 7 Chakras</h1>
+  <p class="sub">Uma jornada sagrada pelos centros de energia que habitam o seu ser</p>
+  <p class="scroll-hint">↓ &nbsp; role para explorar &nbsp; ↓</p>
+</section>
+
+<!-- ═══ MULADHARA ═══ -->
+<section class="chakra-section s-muladhara" id="s1">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e74c3c" stop-opacity=".9"/><stop offset="100%" stop-color="#8b1a1a" stop-opacity=".3"/></radialGradient></defs>
+      <g opacity=".4" stroke="#e74c3c" stroke-width=".6" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="78"/></g>
+      <g fill="#e74c3c" opacity=".22">
+        <ellipse cx="100" cy="42" rx="12" ry="28" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="42" rx="12" ry="28" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="42" rx="12" ry="28" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="42" rx="12" ry="28" transform="rotate(270 100 100)"/>
+      </g>
+      <rect x="62" y="62" width="76" height="76" fill="url(#g1)" opacity=".6" transform="rotate(45 100 100)"/>
+      <rect x="70" y="70" width="60" height="60" fill="none" stroke="#e74c3c" stroke-width="1" transform="rotate(45 100 100)"/>
+      <polygon points="100,75 122,125 78,125" fill="#e74c3c" opacity=".85"/>
+      <circle cx="100" cy="100" r="12" fill="#8b1a1a"/>
+      <circle cx="100" cy="100" r="6" fill="#e74c3c"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Primeiro Chakra</p>
+  <h2 class="chakra-name">Muladhara</h2>
+  <p class="chakra-sanskrit">मूलाधार — Chakra Raiz</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">Situado na base da coluna vertebral, o Muladhara é o alicerce de toda a nossa existência. Ele governa segurança, sobrevivência e conexão com a terra. Quando equilibrado, sentimos estabilidade e confiança inabaláveis.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Base da coluna</div>
+    <div class="stat"><strong>Elemento</strong>Terra</div>
+    <div class="stat"><strong>Cor</strong>Vermelho</div>
+    <div class="stat"><strong>Bija Mantra</strong>LAM</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c1-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c1-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c1-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c1-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Jaspe Vermelho</span>
+      <span class="pill"><span class="pill-dot"></span>Obsidiana Negra</span>
+      <span class="pill"><span class="pill-dot"></span>Turmalina Negra</span>
+      <span class="pill"><span class="pill-dot"></span>Hematita</span>
+      <span class="pill"><span class="pill-dot"></span>Cornalina Vermelha</span>
+      <span class="pill"><span class="pill-dot"></span>Rubi</span>
+      <span class="pill"><span class="pill-dot"></span>Quartzo Esfumaçado</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c1-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Prithvi Mudra</p>
+      <p class="info-card-body">Una a ponta do dedo anelar com a ponta do polegar, mantendo os outros dedos estendidos. Mãos apoiadas nos joelhos, palmas para cima. Ativa o elemento Terra, fortalece a energia vital e promove segurança e enraizamento profundo.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c1-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Estou enraizado. Estou seguro. A terra me sustenta e me apoia em todos os momentos da minha vida."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SVADHISTHANA ═══ -->
+<section class="chakra-section s-svadhisthana" id="s2">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e67e22" stop-opacity=".9"/><stop offset="100%" stop-color="#9d4f00" stop-opacity=".3"/></radialGradient></defs>
+      <g opacity=".35" stroke="#e67e22" stroke-width=".5" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="78"/></g>
+      <g fill="#e67e22" opacity=".2">
+        <ellipse cx="100" cy="40" rx="10" ry="26" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="40" rx="10" ry="26" transform="rotate(60 100 100)"/>
+        <ellipse cx="100" cy="40" rx="10" ry="26" transform="rotate(120 100 100)"/>
+        <ellipse cx="100" cy="40" rx="10" ry="26" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="40" rx="10" ry="26" transform="rotate(240 100 100)"/>
+        <ellipse cx="100" cy="40" rx="10" ry="26" transform="rotate(300 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="42" fill="url(#g2)" opacity=".6"/>
+      <path d="M100,68 A32,32 0 1,1 100,132 A22,22 0 1,0 100,68" fill="#e67e22" opacity=".8"/>
+      <circle cx="100" cy="100" r="12" fill="#9d4f00"/>
+      <circle cx="100" cy="100" r="6" fill="#e67e22"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Segundo Chakra</p>
+  <h2 class="chakra-name">Svadhisthana</h2>
+  <p class="chakra-sanskrit">स्वाधिष्ठान — Chakra Sacral</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">Localizado abaixo do umbigo, é o centro da criatividade, emoções e sexualidade sagrada. Rege nossa capacidade de sentir prazer, fluir com as mudanças e nos relacionarmos com abertura e autenticidade.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Abdome inferior</div>
+    <div class="stat"><strong>Elemento</strong>Água</div>
+    <div class="stat"><strong>Cor</strong>Laranja</div>
+    <div class="stat"><strong>Bija Mantra</strong>VAM</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c2-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c2-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c2-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c2-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Cornalina</span>
+      <span class="pill"><span class="pill-dot"></span>Pedra do Sol</span>
+      <span class="pill"><span class="pill-dot"></span>Laranja Calcita</span>
+      <span class="pill"><span class="pill-dot"></span>Âmbar</span>
+      <span class="pill"><span class="pill-dot"></span>Aragonita</span>
+      <span class="pill"><span class="pill-dot"></span>Espessartina</span>
+      <span class="pill"><span class="pill-dot"></span>Citrina</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c2-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Shakti Mudra</p>
+      <p class="info-card-body">Entrelace os dedos mínimo e anelar das duas mãos. Polegares, indicadores e médios dobrados para dentro. Posicione na altura do abdome. Estimula a energia criativa, libera bloqueios emocionais e desperta a sensualidade sagrada.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c2-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Abraço minhas emoções com graça. Sou criativo, apaixonado e fluo com a beleza da vida."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MANIPURA ═══ -->
+<section class="chakra-section s-manipura" id="s3">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f1c40f" stop-opacity=".95"/><stop offset="100%" stop-color="#9e7800" stop-opacity=".3"/></radialGradient></defs>
+      <g opacity=".35" stroke="#f1c40f" stroke-width=".5" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="76"/></g>
+      <g fill="#f1c40f" opacity=".2">
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(36 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(72 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(108 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(144 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(216 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(252 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(288 100 100)"/>
+        <ellipse cx="100" cy="40" rx="9" ry="24" transform="rotate(324 100 100)"/>
+      </g>
+      <polygon points="100,65 130,120 70,120" fill="url(#g3)" opacity=".7"/>
+      <polygon points="100,135 130,80 70,80" fill="#f1c40f" opacity=".3"/>
+      <circle cx="100" cy="100" r="12" fill="#9e7800"/>
+      <circle cx="100" cy="100" r="6" fill="#f1c40f"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Terceiro Chakra</p>
+  <h2 class="chakra-name">Manipura</h2>
+  <p class="chakra-sanskrit">मणिपूर — Plexo Solar</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">"Cidade das joias" reside no plexo solar — centro do poder pessoal, autoestima e vontade. Como um sol interior, irradia confiança, determinação e coragem de agir em alinhamento com nossa verdade mais profunda.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Plexo solar</div>
+    <div class="stat"><strong>Elemento</strong>Fogo</div>
+    <div class="stat"><strong>Cor</strong>Amarelo</div>
+    <div class="stat"><strong>Bija Mantra</strong>RAM</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c3-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c3-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c3-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c3-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Citrina</span>
+      <span class="pill"><span class="pill-dot"></span>Olho de Tigre</span>
+      <span class="pill"><span class="pill-dot"></span>Pirita</span>
+      <span class="pill"><span class="pill-dot"></span>Âmbar Amarelo</span>
+      <span class="pill"><span class="pill-dot"></span>Calcita Amarela</span>
+      <span class="pill"><span class="pill-dot"></span>Jaspe Amarelo</span>
+      <span class="pill"><span class="pill-dot"></span>Topázio Imperial</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c3-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Rudra Mudra</p>
+      <p class="info-card-body">Una as pontas do polegar, indicador e anelar de cada mão, mantendo o médio e o mínimo estendidos. Posicione nos joelhos com as palmas para cima. Fortalece o fogo interior, ativa o poder pessoal e melhora concentração.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c3-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Tenho poder e confiança. Honro minha força interior e manifesto minha vontade com coragem."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ANAHATA ═══ -->
+<section class="chakra-section s-anahata" id="s4">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2ecc71" stop-opacity=".9"/><stop offset="100%" stop-color="#0e6b38" stop-opacity=".3"/></radialGradient></defs>
+      <g opacity=".35" stroke="#2ecc71" stroke-width=".5" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="76"/></g>
+      <g fill="#2ecc71" opacity=".18">
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(30 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(60 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(120 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(150 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(210 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(240 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(270 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(300 100 100)"/>
+        <ellipse cx="100" cy="40" rx="8" ry="22" transform="rotate(330 100 100)"/>
+      </g>
+      <polygon points="100,68 116,97 84,97" fill="url(#g4)" opacity=".8"/>
+      <polygon points="100,132 116,103 84,103" fill="#2ecc71" opacity=".5"/>
+      <circle cx="100" cy="100" r="12" fill="#0e6b38"/>
+      <circle cx="100" cy="100" r="6" fill="#2ecc71"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Quarto Chakra</p>
+  <h2 class="chakra-name">Anahata</h2>
+  <p class="chakra-sanskrit">अनाहत — Chakra do Coração</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">Ponte entre chakras inferiores e superiores, é o centro do amor incondicional, compaixão, gratidão e perdão. Quando aberto, irradiamos amor em todas as direções e atraímos relações harmoniosas e plenas de significado.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Centro do peito</div>
+    <div class="stat"><strong>Elemento</strong>Ar</div>
+    <div class="stat"><strong>Cor</strong>Verde / Rosa</div>
+    <div class="stat"><strong>Bija Mantra</strong>YAM</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c4-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c4-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c4-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c4-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Quartzo Rosa</span>
+      <span class="pill"><span class="pill-dot"></span>Esmeralda</span>
+      <span class="pill"><span class="pill-dot"></span>Aventurina Verde</span>
+      <span class="pill"><span class="pill-dot"></span>Malaquita</span>
+      <span class="pill"><span class="pill-dot"></span>Rodocrosita</span>
+      <span class="pill"><span class="pill-dot"></span>Kunzita</span>
+      <span class="pill"><span class="pill-dot"></span>Prehnita</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c4-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Padma Mudra — Lótus do Coração</p>
+      <p class="info-card-body">Una as bases das palmas e os polegares e mínimos. Abra os dedos do meio como uma flor de lótus se abrindo. Mantenha na altura do coração. Expande o amor, cultiva compaixão e abre o coração para dar e receber afeto.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c4-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Sou amor. Meu coração está aberto e irradia compaixão. Dou e recebo amor com facilidade e gratidão."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISHUDDHA ═══ -->
+<section class="chakra-section s-vishuddha" id="s5">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g5" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3498db" stop-opacity=".9"/><stop offset="100%" stop-color="#0a3d6b" stop-opacity=".3"/></radialGradient></defs>
+      <g opacity=".35" stroke="#3498db" stroke-width=".5" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="76"/><circle cx="100" cy="100" r="55"/></g>
+      <g fill="#3498db" opacity=".16">
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(22.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(45 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(67.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(112.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(135 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(157.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(202.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(225 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(247.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(270 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(292.5 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(315 100 100)"/>
+        <ellipse cx="100" cy="42" rx="7" ry="20" transform="rotate(337.5 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="42" fill="url(#g5)" opacity=".55"/>
+      <polygon points="100,72 124,116 76,116" fill="#3498db" opacity=".7"/>
+      <circle cx="100" cy="100" r="12" fill="#0a3d6b"/>
+      <circle cx="100" cy="100" r="6" fill="#3498db"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Quinto Chakra</p>
+  <h2 class="chakra-name">Vishuddha</h2>
+  <p class="chakra-sanskrit">विशुद्ध — Chakra da Garganta</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">"Pureza" governa a comunicação, a expressão criativa e a verdade autêntica. Quando equilibrado, falamos com clareza e sabedoria, ouvimos profundamente e nos comunicamos com integridade genuína.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Garganta</div>
+    <div class="stat"><strong>Elemento</strong>Éter/Espaço</div>
+    <div class="stat"><strong>Cor</strong>Azul turquesa</div>
+    <div class="stat"><strong>Bija Mantra</strong>HAM</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c5-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c5-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c5-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c5-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Sodalita</span>
+      <span class="pill"><span class="pill-dot"></span>Aquamarina</span>
+      <span class="pill"><span class="pill-dot"></span>Turquesa</span>
+      <span class="pill"><span class="pill-dot"></span>Cianita Azul</span>
+      <span class="pill"><span class="pill-dot"></span>Calcedônia Azul</span>
+      <span class="pill"><span class="pill-dot"></span>Angelita</span>
+      <span class="pill"><span class="pill-dot"></span>Lápis-lazúli</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c5-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Granthita Mudra</p>
+      <p class="info-card-body">Entrelace os dedos internamente (palmas para dentro), com indicadores esticados e unidos formando uma cúpula. Posicione na altura da garganta. Libera bloqueios na comunicação e estimula a expressão autêntica da verdade interior.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c5-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Expresso minha verdade com clareza e amor. Minha voz é poderosa, autêntica e digna de ser ouvida."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AJNA ═══ -->
+<section class="chakra-section s-ajna" id="s6">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g6" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#9b59b6" stop-opacity=".95"/><stop offset="100%" stop-color="#4a2060" stop-opacity=".3"/></radialGradient></defs>
+      <g opacity=".35" stroke="#9b59b6" stroke-width=".5" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="70"/></g>
+      <ellipse cx="60" cy="100" rx="26" ry="14" fill="#9b59b6" opacity=".3"/>
+      <ellipse cx="140" cy="100" rx="26" ry="14" fill="#9b59b6" opacity=".3"/>
+      <circle cx="100" cy="100" r="44" fill="url(#g6)" opacity=".6"/>
+      <ellipse cx="100" cy="100" rx="30" ry="16" fill="none" stroke="#d7bde2" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="10" fill="#4a2060"/>
+      <circle cx="100" cy="100" r="6" fill="#9b59b6"/>
+      <circle cx="103" cy="97" r="2.5" fill="white" opacity=".7"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Sexto Chakra</p>
+  <h2 class="chakra-name">Ajna</h2>
+  <p class="chakra-sanskrit">आज्ञा — Terceiro Olho</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">"Centro de comando" situado entre as sobrancelhas — assento da intuição, percepção extrassensorial e sabedoria. Quando desperto, percebemos padrões ocultos e acedemos a estados de consciência expandida.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Entre sobrancelhas</div>
+    <div class="stat"><strong>Elemento</strong>Luz</div>
+    <div class="stat"><strong>Cor</strong>Índigo/Violeta</div>
+    <div class="stat"><strong>Bija Mantra</strong>OM</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c6-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c6-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c6-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c6-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Ametista</span>
+      <span class="pill"><span class="pill-dot"></span>Lápis-lazúli</span>
+      <span class="pill"><span class="pill-dot"></span>Labradorita</span>
+      <span class="pill"><span class="pill-dot"></span>Fluorita Roxa</span>
+      <span class="pill"><span class="pill-dot"></span>Azurita</span>
+      <span class="pill"><span class="pill-dot"></span>Sodalita</span>
+      <span class="pill"><span class="pill-dot"></span>Obsidiana Arco-Íris</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c6-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Hakini Mudra</p>
+      <p class="info-card-body">Una as pontas dos cinco dedos correspondentes das duas mãos, formando uma esfera de energia. Posicione na altura do terceiro olho ou no colo. Conecta os hemisférios cerebrais, aguça a intuição e aprofunda estados meditativos.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c6-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Confio na minha intuição. Vejo além das aparências e acesso a sabedoria do universo através do meu olho interior."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SAHASRARA ═══ -->
+<section class="chakra-section s-sahasrara" id="s7">
+  <div class="mandala-wrap">
+    <svg class="mandala-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="g7" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/><stop offset="60%" stop-color="#d7bde2" stop-opacity=".7"/><stop offset="100%" stop-color="#7d3c98" stop-opacity=".2"/></radialGradient></defs>
+      <g opacity=".3" stroke="#d7bde2" stroke-width=".4" fill="none"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="60"/></g>
+      <g fill="#d7bde2" opacity=".12">
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(0 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(15 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(30 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(45 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(60 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(75 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(90 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(105 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(120 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(135 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(150 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(165 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(180 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(195 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(210 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(225 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(240 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(255 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(270 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(285 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(300 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(315 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(330 100 100)"/>
+        <ellipse cx="100" cy="38" rx="5" ry="18" transform="rotate(345 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="45" fill="url(#g7)" opacity=".7"/>
+      <circle cx="100" cy="100" r="16" fill="white" opacity=".4"/>
+      <circle cx="100" cy="100" r="8" fill="white" opacity=".9"/>
+      <circle cx="100" cy="100" r="4" fill="#d7bde2"/>
+    </svg>
+  </div>
+  <p class="chakra-num">Sétimo Chakra</p>
+  <h2 class="chakra-name">Sahasrara</h2>
+  <p class="chakra-sanskrit">सहस्रार — Chakra Coronário</p>
+  <div class="divider"></div>
+  <p class="chakra-desc">"Mil pétalas" floresce no topo da cabeça como uma coroa luminosa — ponto de união entre o ser individual e a consciência universal. Quando desperto, experimenta-se a iluminação e percepção direta da natureza divina de toda existência.</p>
+  <div class="stats-row">
+    <div class="stat"><strong>Localização</strong>Topo da cabeça</div>
+    <div class="stat"><strong>Elemento</strong>Cosmos</div>
+    <div class="stat"><strong>Cor</strong>Violeta/Branco</div>
+    <div class="stat"><strong>Bija Mantra</strong>Silêncio</div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab(this,'c7-cristais')">💎 Cristais</button>
+    <button class="tab-btn" onclick="openTab(this,'c7-mudra')">🤲 Mudra</button>
+    <button class="tab-btn" onclick="openTab(this,'c7-afirm')">✨ Afirmação</button>
+  </div>
+  <div class="tab-panel active" id="c7-cristais">
+    <div class="item-list">
+      <span class="pill"><span class="pill-dot"></span>Ametista Branca</span>
+      <span class="pill"><span class="pill-dot"></span>Quartzo Cristal</span>
+      <span class="pill"><span class="pill-dot"></span>Selenita</span>
+      <span class="pill"><span class="pill-dot"></span>Pedra da Lua</span>
+      <span class="pill"><span class="pill-dot"></span>Diamante</span>
+      <span class="pill"><span class="pill-dot"></span>Charoita</span>
+      <span class="pill"><span class="pill-dot"></span>Sugilita</span>
+    </div>
+  </div>
+  <div class="tab-panel" id="c7-mudra">
+    <div class="info-card">
+      <p class="info-card-title">Sahasrara Mudra — Mudra da Coroa</p>
+      <p class="info-card-body">Entrelace todos os dedos internamente, palmas para cima. Estenda os indicadores unidos e polegares cruzados abaixo. Eleve acima da cabeça. Abre o canal com a consciência cósmica e propicia estados meditativos profundos.</p>
+    </div>
+  </div>
+  <div class="tab-panel" id="c7-afirm">
+    <div class="info-card">
+      <p class="info-card-title">Afirmação Sagrada</p>
+      <p class="info-card-body quote">"Sou uma expressão divina do universo. Estou conectado a toda a vida e acedo à sabedoria infinita que habita em mim."</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-title">☸ &nbsp; Que os chakras floresçam em você &nbsp; ☸</p>
+  <p>O equilíbrio energético é uma jornada contínua<br>de autoconhecimento e presença</p>
+</footer>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bnav-btn active" data-target="s1" onclick="scrollTo('s1')">
+    <div class="bnav-dot" style="background:#e74c3c"></div>
+    <span class="bnav-label">Raiz</span>
+  </button>
+  <button class="bnav-btn" data-target="s2" onclick="scrollTo('s2')">
+    <div class="bnav-dot" style="background:#e67e22"></div>
+    <span class="bnav-label">Sacral</span>
+  </button>
+  <button class="bnav-btn" data-target="s3" onclick="scrollTo('s3')">
+    <div class="bnav-dot" style="background:#f1c40f"></div>
+    <span class="bnav-label">Solar</span>
+  </button>
+  <button class="bnav-btn" data-target="s4" onclick="scrollTo('s4')">
+    <div class="bnav-dot" style="background:#2ecc71"></div>
+    <span class="bnav-label">Coração</span>
+  </button>
+  <button class="bnav-btn" data-target="s5" onclick="scrollTo('s5')">
+    <div class="bnav-dot" style="background:#3498db"></div>
+    <span class="bnav-label">Garganta</span>
+  </button>
+  <button class="bnav-btn" data-target="s6" onclick="scrollTo('s6')">
+    <div class="bnav-dot" style="background:#9b59b6"></div>
+    <span class="bnav-label">3º Olho</span>
+  </button>
+  <button class="bnav-btn" data-target="s7" onclick="scrollTo('s7')">
+    <div class="bnav-dot" style="background:#d7bde2"></div>
+    <span class="bnav-label">Coroa</span>
+  </button>
+</nav>
+
+<script>
+// ── STARS ──
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+function mkStars() {
+  stars = [];
+  const n = Math.floor(canvas.width * canvas.height / 3000);
+  for (let i = 0; i < n; i++) {
+    stars.push({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.3+0.2, p: Math.random()*Math.PI*2, sp: Math.random()*0.4+0.1 });
+  }
+}
+
+function drawStars() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s => {
+    s.p += s.sp * 0.012;
+    const o = Math.abs(Math.sin(s.p)) * 0.65 + 0.1;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${o})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resize(); mkStars(); drawStars();
+window.addEventListener('resize', () => { resize(); mkStars(); });
+
+// ── TABS ──
+function openTab(btn, id) {
+  const container = btn.closest('.chakra-section');
+  container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.closest('.tabs').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── NAV ──
+const sections = ['s1','s2','s3','s4','s5','s6','s7'];
+const btns = document.querySelectorAll('.bnav-btn');
+
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function updateNav() {
+  const mid = window.scrollY + window.innerHeight * 0.4;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight) {
+      btns.forEach(b => b.classList.remove('active'));
+      btns[i].classList.add('active');
+    }
+  });
+}
+
+window.addEventListener('scroll', updateNav, { passive: true });
+</script>
+</body>
+</html>
